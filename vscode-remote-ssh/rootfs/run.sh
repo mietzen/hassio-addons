@@ -9,6 +9,13 @@ if [ -d /app_configs ] && [ ! -e /addon_configs ]; then
     ln -s /app_configs /addon_configs || bashio::log.warning 'Could not create the /addon_configs symlink.'
 fi
 
+# The map option 'config' is deprecated in favour of 'homeassistant_config',
+# which moved the Home Assistant config from /config to /homeassistant.
+if [ -d /homeassistant ] && [ ! -e /config ]; then
+    bashio::log.notice 'Linking legacy /config to /homeassistant.'
+    ln -s /homeassistant /config || bashio::log.warning 'Could not create the /config symlink.'
+fi
+
 # Make root home persistent
 if ! [ -d /data/root ]; then
     bashio::log.notice 'Moving home directory to persistent storage.'

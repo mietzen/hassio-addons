@@ -1,4 +1,7 @@
 # Changelog:
+## Version 1.3.12
+- Replace the deprecated `all_addon_configs` map type with `all_app_configs`
+- Mount other apps' configs at `/app_configs` and keep them reachable at the legacy `/addon_configs` path
 ## Version 1.3.11
 - Updated base image to debian:trixie-20260824-slim
 ## Version 1.3.10

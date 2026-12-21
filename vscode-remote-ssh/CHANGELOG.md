@@ -1,4 +1,7 @@
 # Changelog:
+## Version 1.3.13
+- Replace the deprecated `config` map option with `homeassistant_config`
+- Home Assistant's config is mounted at `/homeassistant` and stays reachable at the legacy `/config` path
 ## Version 1.3.12
 - Replace the deprecated `all_addon_configs` map type with `all_app_configs`
 - Mount other apps' configs at `/app_configs` and keep them reachable at the legacy `/addon_configs` path

@@ -1,5 +1,14 @@
 #!/usr/bin/env bashio
 
+# Supervisor deprecated the map type 'all_addon_configs' in favour of
+# 'all_app_configs', which also moves the mount from /addon_configs to
+# /app_configs. Keep the legacy path around so existing scripts and habits
+# inside the SSH session keep working.
+if [ -d /app_configs ] && [ ! -e /addon_configs ]; then
+    bashio::log.notice 'Linking legacy /addon_configs to /app_configs.'
+    ln -s /app_configs /addon_configs || bashio::log.warning 'Could not create the /addon_configs symlink.'
+fi
+
 # Make root home persistent
 if ! [ -d /data/root ]; then
     bashio::log.notice 'Moving home directory to persistent storage.'

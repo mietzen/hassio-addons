@@ -6,7 +6,7 @@ Manage AppDaemon apps from GitHub repositories (HACS replacement for AppDaemon).
 
 ### Option: `apps_dir` (Optional)
 
-Override path to the AppDaemon `apps` directory. Leave empty (`""`) to auto-detect the directory from `/addon_configs/a0d7b954_appdaemon/appdaemon.yaml` or fall back to `/addon_configs/a0d7b954_appdaemon/apps`.
+Override path to the AppDaemon `apps` directory. Leave empty (`""`) to auto-detect the directory from `/app_configs/a0d7b954_appdaemon/appdaemon.yaml` or fall back to `/app_configs/a0d7b954_appdaemon/apps`.
 
 ### Option: `repositories` (Optional)
 
@@ -34,4 +34,6 @@ Ingress is enabled by default (`ingress_port: 8099`), adding an **AppDaemon Stor
 
 ## Mapped Directories & Permissions
 
-The add-on mounts `homeassistant_config:rw` (`/homeassistant`) and `all_addon_configs:rw` (`/addon_configs`) and uses `hassio_api: true` (`hassio_role: manager`) and `homeassistant_api: true` so it can detect AppDaemon's `apps` folder, migrate legacy HACS AppDaemon installs, sync `requirements.txt` Python packages into AppDaemon's configuration, and post update notifications.
+The add-on mounts `homeassistant_config:rw` (`/homeassistant`) and `all_app_configs:rw` (`/app_configs`) and uses `hassio_api: true` (`hassio_role: manager`) and `homeassistant_api: true` so it can detect AppDaemon's `apps` folder, migrate legacy HACS AppDaemon installs, sync `requirements.txt` Python packages into AppDaemon's configuration, and post update notifications.
+
+For backwards compatibility the add-on also exposes `/app_configs` at the legacy `/addon_configs` path, so scripts and `apps_dir` overrides that still use `/addon_configs/...` keep working.

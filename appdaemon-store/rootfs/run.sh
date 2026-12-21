@@ -11,6 +11,15 @@ log() {
     printf '[%s] %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*"
 }
 
+# Supervisor deprecated the map type 'all_addon_configs' in favour of
+# 'all_app_configs', which also moves the mount from /addon_configs to
+# /app_configs. The bundled appdaemon-store package still resolves AppDaemon's
+# configuration below /addon_configs, so expose the new mount at the legacy path.
+if [[ -d /app_configs && ! -e /addon_configs ]]; then
+    log "Exposing /app_configs at the legacy /addon_configs path."
+    ln -s /app_configs /addon_configs || log "Could not create the /addon_configs symlink."
+fi
+
 # Read an option via bashio under Supervisor/mocked CI, or jq locally when no
 # Supervisor API is available to avoid spurious Supervisor curl errors.
 read_option() {
